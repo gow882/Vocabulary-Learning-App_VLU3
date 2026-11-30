@@ -1,85 +1,77 @@
 package com.example.vocabularylearningapp
 
-import android.content.Context
-import android.content.SharedPreferences
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.auth
+import com.google.firebase.auth.userProfileChangeRequest
 
+/**
+ * AuthManager – thin wrapper around Firebase Authentication (Email/Password).
+ *
+ * All operations are async; callers supply an onResult callback:
+ *   onResult(success, errorMessage)
+ *
+ * UI code remains unchanged – just swap the AuthManager calls.
+ */
 object AuthManager {
-    private const val PREF_AUTH = "vocab_auth_pref"
-    private const val KEY_IS_LOGGED_IN = "key_is_logged_in"
-    private const val KEY_LOGGED_IN_EMAIL = "key_logged_in_email"
-    private const val KEY_LOGGED_IN_NAME = "key_logged_in_name"
 
-    private const val PREF_USERS = "vocab_registered_users_pref"
+    private val auth: FirebaseAuth get() = Firebase.auth
 
-    private fun getAuthPrefs(context: Context): SharedPreferences {
-        return context.getSharedPreferences(PREF_AUTH, Context.MODE_PRIVATE)
-    }
+    // ── Current user helpers ─────────────────────────────────────────────────
 
-    private fun getUsersPrefs(context: Context): SharedPreferences {
-        return context.getSharedPreferences(PREF_USERS, Context.MODE_PRIVATE)
-    }
+    fun isLoggedIn(): Boolean = auth.currentUser != null
 
-    fun registerUser(context: Context, email: String, password: String, fullName: String): Boolean {
-        val cleanEmail = email.trim().lowercase()
-        val usersPrefs = getUsersPrefs(context)
+    fun getCurrentUser(): FirebaseUser? = auth.currentUser
 
-        // Check if user email already exists
-        if (usersPrefs.contains(cleanEmail)) {
-            return false // User already registered
-        }
+    fun getCurrentUserEmail(): String = auth.currentUser?.email ?: ""
 
-        // Store user password and full name (Format: "password|fullName")
-        val userData = "$password|$fullName"
-        usersPrefs.edit().putString(cleanEmail, userData).apply()
-        return true
-    }
+    fun getCurrentUserFullName(): String = auth.currentUser?.displayName ?: "Người học"
 
-    fun loginUser(context: Context, email: String, password: String): Boolean {
-        val cleanEmail = email.trim().lowercase()
-        val usersPrefs = getUsersPrefs(context)
+    // ── Register ─────────────────────────────────────────────────────────────
 
-        if (!usersPrefs.contains(cleanEmail)) {
-            return false
-        }
-
-        val storedData = usersPrefs.getString(cleanEmail, "") ?: ""
-        val parts = storedData.split("|")
-        if (parts.size >= 2) {
-            val storedPassword = parts[0]
-            val storedFullName = parts[1]
-
-            if (storedPassword == password) {
-                // Save session
-                getAuthPrefs(context).edit().apply {
-                    putBoolean(KEY_IS_LOGGED_IN, true)
-                    putString(KEY_LOGGED_IN_EMAIL, cleanEmail)
-                    putString(KEY_LOGGED_IN_NAME, storedFullName)
-                    apply()
+    fun registerUser(
+        email: String,
+        password: String,
+        fullName: String,
+        onResult: (success: Boolean, error: String?) -> Unit
+    ) {
+        auth.createUserWithEmailAndPassword(email.trim(), password)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    // Save display name in Firebase profile
+                    val profileUpdate = userProfileChangeRequest {
+                        displayName = fullName.trim()
+                    }
+                    auth.currentUser?.updateProfile(profileUpdate)
+                        ?.addOnCompleteListener { onResult(true, null) }
+                        ?: onResult(true, null)
+                } else {
+                    onResult(false, task.exception?.localizedMessage)
                 }
-                return true
             }
-        }
-        return false
     }
 
-    fun logout(context: Context) {
-        getAuthPrefs(context).edit().apply {
-            putBoolean(KEY_IS_LOGGED_IN, false)
-            putString(KEY_LOGGED_IN_EMAIL, "")
-            putString(KEY_LOGGED_IN_NAME, "")
-            apply()
-        }
+    // ── Login ────────────────────────────────────────────────────────────────
+
+    fun loginUser(
+        email: String,
+        password: String,
+        onResult: (success: Boolean, error: String?) -> Unit
+    ) {
+        auth.signInWithEmailAndPassword(email.trim(), password)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    onResult(true, null)
+                } else {
+                    onResult(false, task.exception?.localizedMessage)
+                }
+            }
     }
 
-    fun isLoggedIn(context: Context): Boolean {
-        return getAuthPrefs(context).getBoolean(KEY_IS_LOGGED_IN, false)
-    }
+    // ── Logout ───────────────────────────────────────────────────────────────
 
-    fun getCurrentUserFullName(context: Context): String {
-        return getAuthPrefs(context).getString(KEY_LOGGED_IN_NAME, "Người học") ?: "Người học"
-    }
-
-    fun getCurrentUserEmail(context: Context): String {
-        return getAuthPrefs(context).getString(KEY_LOGGED_IN_EMAIL, "") ?: ""
+    fun logout() {
+        auth.signOut()
     }
 }

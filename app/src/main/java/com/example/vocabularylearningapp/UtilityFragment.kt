@@ -47,12 +47,12 @@ class UtilityFragment : Fragment() {
     }
 
     private fun setupListeners() {
-        val fullName = AuthManager.getCurrentUserFullName(requireContext())
-        val email = AuthManager.getCurrentUserEmail(requireContext())
+        val fullName = AuthManager.getCurrentUserFullName()
+        val email = AuthManager.getCurrentUserEmail()
         binding.tvUserProfile.text = getString(R.string.user_profile_format, fullName, email)
 
         binding.btnLogout.setOnClickListener {
-            AuthManager.logout(requireContext())
+            AuthManager.logout()
             Toast.makeText(requireContext(), "Đã đăng xuất tài khoản", Toast.LENGTH_SHORT).show()
             LoginActivity.start(requireContext())
         }
