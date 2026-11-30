@@ -1,6 +1,7 @@
 package com.example.vocabularylearningapp
 
 import android.os.Bundle
+import android.util.Patterns
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.vocabularylearningapp.databinding.ActivityRegisterBinding
@@ -22,6 +23,11 @@ class RegisterActivity : AppCompatActivity() {
 
             if (fullName.isBlank() || email.isBlank() || password.isBlank() || confirmPassword.isBlank()) {
                 Toast.makeText(this, getString(R.string.auth_fill_all_fields), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                Toast.makeText(this, getString(R.string.auth_invalid_email_format), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 

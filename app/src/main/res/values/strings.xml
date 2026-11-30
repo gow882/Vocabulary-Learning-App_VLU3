@@ -9,7 +9,7 @@
     <string name="menu_search">Tìm kiếm</string>
     <string name="menu_test">Kiểm tra</string>
     <string name="menu_utility">Tiện ích</string>
-    <string name="home_dev1">Màn hình Học &amp; Flashcard</string>
+    <string name="home_dev1">Học &amp; Flashcard</string>
     <string name="utility_dev3">Tiện ích &amp; Kiểm thử UI</string>
 
     <!-- Test & Quiz Strings -->
@@ -136,6 +136,7 @@
     <string name="link_to_register">Chưa có tài khoản? Đăng ký ngay ➔</string>
     <string name="link_to_login">Đã có tài khoản? Đăng nhập ngay ➔</string>
     <string name="auth_invalid_credentials">Email hoặc mật khẩu không chính xác!</string>
+    <string name="auth_invalid_email_format">Email không đúng định dạng! (vd: xyz@gmail.com)</string>
     <string name="auth_user_exists">Email này đã được đăng ký tài khoản!</string>
     <string name="auth_fill_all_fields">Vui lòng nhập đầy đủ tất cả thông tin!</string>
     <string name="auth_password_short">Mật khẩu phải có ít nhất 6 ký tự!</string>
