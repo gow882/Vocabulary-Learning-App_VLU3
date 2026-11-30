@@ -9,6 +9,9 @@ data class Vocabulary(
     val id: Long = 0,
     val word: String,
     val meaning: String,
-    val phonetic: String?,
-    val example: String?
+    val phonetic: String? = null,
+    val example: String? = null,
+    val topic: String = "Chung",
+    val level: String = "A1",
+    val isLearned: Boolean = false
 )

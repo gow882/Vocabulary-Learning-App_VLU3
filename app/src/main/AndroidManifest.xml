@@ -22,5 +22,28 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".FlashcardActivity"
+            android:exported="false"
+            android:label="@string/flashcard_title"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".TypingQuizActivity"
+            android:exported="false"
+            android:label="@string/typing_quiz_title"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".TestActivity"
+            android:exported="false"
+            android:label="@string/test_title"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:label="@string/login_title" />
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false"
+            android:label="@string/register_title" />
     </application>
 </manifest>

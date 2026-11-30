@@ -9,7 +9,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.vocabularylearningapp.databinding.ItemVocabularyBinding
 
 class VocabAdapter(
-    private val onItemClick: ((Vocabulary) -> Unit)? = null
+    private val onItemClick: ((Vocabulary) -> Unit)? = null,
+    private val onSpeakClick: ((Vocabulary) -> Unit)? = null,
+    private val onEditClick: ((Vocabulary) -> Unit)? = null,
+    private val onDeleteClick: ((Vocabulary) -> Unit)? = null,
+    private val onToggleLearnedClick: ((Vocabulary) -> Unit)? = null
 ) : ListAdapter<Vocabulary, VocabAdapter.VocabViewHolder>(VocabDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VocabViewHolder {
@@ -35,6 +39,9 @@ class VocabAdapter(
             binding.tvPhonetic.visibility = if (item.phonetic.isNullOrEmpty()) View.GONE else View.VISIBLE
             binding.tvMeaning.text = item.meaning
 
+            binding.tvTopicChip.text = item.topic.ifEmpty { "Chung" }
+            binding.tvLearnedBadge.visibility = if (item.isLearned) View.VISIBLE else View.GONE
+
             if (item.example.isNullOrEmpty()) {
                 binding.tvExample.visibility = View.GONE
             } else {
@@ -44,6 +51,22 @@ class VocabAdapter(
 
             binding.root.setOnClickListener {
                 onItemClick?.invoke(item)
+            }
+
+            binding.btnItemSpeak.setOnClickListener {
+                onSpeakClick?.invoke(item)
+            }
+
+            binding.btnItemEdit.setOnClickListener {
+                onEditClick?.invoke(item)
+            }
+
+            binding.btnItemDelete.setOnClickListener {
+                onDeleteClick?.invoke(item)
+            }
+
+            binding.tvLearnedBadge.setOnClickListener {
+                onToggleLearnedClick?.invoke(item)
             }
         }
     }

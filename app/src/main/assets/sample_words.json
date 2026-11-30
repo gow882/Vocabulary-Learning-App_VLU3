@@ -1,20 +1,182 @@
 [
-  { "word": "apple", "meaning": "quả táo", "phonetic": "/ˈæp.əl/", "example": "I eat an apple every day." },
-  { "word": "bread", "meaning": "bánh mì", "phonetic": "/bred/", "example": "She buys fresh bread." },
-  { "word": "rice", "meaning": "cơm, gạo", "phonetic": "/raɪs/", "example": "We eat rice for lunch." },
-  { "word": "water", "meaning": "nước", "phonetic": "/ˈwɔː.tər/", "example": "Please drink more water." },
-  { "word": "airport", "meaning": "sân bay", "phonetic": "/ˈeə.pɔːt/", "example": "We arrived at the airport early." },
-  { "word": "ticket", "meaning": "vé", "phonetic": "/ˈtɪk.ɪt/", "example": "I lost my train ticket." },
-  { "word": "passport", "meaning": "hộ chiếu", "phonetic": "/ˈpɑːs.pɔːt/", "example": "Don't forget your passport." },
-  { "word": "hotel", "meaning": "khách sạn", "phonetic": "/həʊˈtel/", "example": "We booked a hotel near the beach." },
-  { "word": "keyboard", "meaning": "bàn phím", "phonetic": "/ˈkiː.bɔːd/", "example": "My keyboard is broken." },
-  { "word": "network", "meaning": "mạng", "phonetic": "/ˈnet.wɜːk/", "example": "The network is down." },
-  { "word": "password", "meaning": "mật khẩu", "phonetic": "/ˈpɑːs.wɜːd/", "example": "Use a strong password." },
-  { "word": "family", "meaning": "gia đình", "phonetic": "/ˈfæm.əl.i/", "example": "My family lives in Hanoi." },
-  { "word": "friend", "meaning": "bạn bè", "phonetic": "/frend/", "example": "He is my best friend." },
-  { "word": "teacher", "meaning": "giáo viên", "phonetic": "/ˈtiː.tʃər/", "example": "The teacher is very kind." },
-  { "word": "book", "meaning": "quyển sách", "phonetic": "/bʊk/", "example": "I am reading a good book." },
-  { "word": "office", "meaning": "văn phòng", "phonetic": "/ˈɒf.ɪs/", "example": "She works in an office." },
-  { "word": "meeting", "meaning": "cuộc họp", "phonetic": "/ˈmiː.tɪŋ/", "example": "The meeting starts at nine." },
-  { "word": "deadline", "meaning": "hạn chót", "phonetic": "/ˈded.laɪn/", "example": "The deadline is tomorrow." }
+  {
+    "word": "Hello",
+    "meaning": "Xin chào",
+    "phonetic": "/həˈləʊ/",
+    "example": "Hello, nice to meet you.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A1",
+    "isLearned": false
+  },
+  {
+    "word": "Goodbye",
+    "meaning": "Tạm biệt",
+    "phonetic": "/ˌɡʊdˈbaɪ/",
+    "example": "Goodbye, see you tomorrow.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A1",
+    "isLearned": false
+  },
+  {
+    "word": "Please",
+    "meaning": "Làm ơn, xin vui lòng",
+    "phonetic": "/pliːz/",
+    "example": "Please sit down.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A1",
+    "isLearned": false
+  },
+  {
+    "word": "Thank you",
+    "meaning": "Cảm ơn bạn",
+    "phonetic": "/ˈθæŋk juː/",
+    "example": "Thank you for the gift.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A1",
+    "isLearned": false
+  },
+  {
+    "word": "Sorry",
+    "meaning": "Xin lỗi",
+    "phonetic": "/ˈsɒri/",
+    "example": "Sorry for keeping you waiting.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A1",
+    "isLearned": false
+  },
+  {
+    "word": "Welcome",
+    "meaning": "Chào mừng",
+    "phonetic": "/ˈwelkəm/",
+    "example": "Welcome to our city.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A1",
+    "isLearned": false
+  },
+  {
+    "word": "Yes",
+    "meaning": "Vâng, đúng",
+    "phonetic": "/jes/",
+    "example": "Yes, I agree with you.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A1",
+    "isLearned": false
+  },
+  {
+    "word": "No",
+    "meaning": "Không",
+    "phonetic": "/nəʊ/",
+    "example": "No, thank you.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A1",
+    "isLearned": false
+  },
+  {
+    "word": "Excuse me",
+    "meaning": "Xin lỗi cho tôi hỏi",
+    "phonetic": "/ɪkˈskjuːs miː/",
+    "example": "Excuse me, where is the station?",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A1",
+    "isLearned": false
+  },
+  {
+    "word": "Pardon",
+    "meaning": "Thứ lỗi, xin nhắc lại",
+    "phonetic": "/ˈpɑːdn/",
+    "example": "Pardon me, I didn't hear you.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A2",
+    "isLearned": false
+  },
+  {
+    "word": "Greeting",
+    "meaning": "Lời chào hỏi",
+    "phonetic": "/ˈɡriːtɪŋ/",
+    "example": "Send my warm greetings to your family.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A2",
+    "isLearned": false
+  },
+  {
+    "word": "Address",
+    "meaning": "Địa chỉ",
+    "phonetic": "/əˈdres/",
+    "example": "Please write down your home address.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A2",
+    "isLearned": false
+  },
+  {
+    "word": "Introduction",
+    "meaning": "Sự giới thiệu",
+    "phonetic": "/ˌɪntrəˈdʌkʃn/",
+    "example": "He made a brief introduction.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "A2",
+    "isLearned": false
+  },
+  {
+    "word": "Apologize",
+    "meaning": "Xin lỗi, tạ lỗi",
+    "phonetic": "/əˈpɒlədʒaɪz/",
+    "example": "I apologize for the mistake.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "B1",
+    "isLearned": false
+  },
+  {
+    "word": "Appreciate",
+    "meaning": "Trân trọng, cảm kích",
+    "phonetic": "/əˈpriːʃieɪt/",
+    "example": "I appreciate your prompt response.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "B1",
+    "isLearned": false
+  },
+  {
+    "word": "Conversation",
+    "meaning": "Cuộc trò chuyện",
+    "phonetic": "/ˌkɒnvəˈseɪʃn/",
+    "example": "We had an interesting conversation.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "B1",
+    "isLearned": false
+  },
+  {
+    "word": "Discussion",
+    "meaning": "Cuộc thảo luận",
+    "phonetic": "/dɪˈskʌʃn/",
+    "example": "The team had a lively discussion.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "B1",
+    "isLearned": false
+  },
+  {
+    "word": "Inquire",
+    "meaning": "Hỏi thăm, tìm hiểu",
+    "phonetic": "/ɪnˈkwaɪər/",
+    "example": "I am writing to inquire about the course.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "B2",
+    "isLearned": false
+  },
+  {
+    "word": "Express",
+    "meaning": "Bày tỏ, diễn đạt",
+    "phonetic": "/ɪkˈspres/",
+    "example": "She expressed her gratitude clearly.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "B2",
+    "isLearned": false
+  },
+  {
+    "word": "Articulate",
+    "meaning": "Diễn đạt rõ ràng, lưu loát",
+    "phonetic": "/ɑːˈtɪkjuleɪt/",
+    "example": "He is able to articulate his ideas well.",
+    "topic": "Giao tiếp hàng ngày",
+    "level": "C1",
+    "isLearned": false
+  }
 ]

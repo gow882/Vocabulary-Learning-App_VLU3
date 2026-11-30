@@ -5,9 +5,142 @@
     <string name="search_hint">Nhập từ vựng, nghĩa hoặc từ khóa…</string>
     <string name="no_results_found">Không tìm thấy từ vựng phù hợp</string>
     <string name="search_title">Tìm kiếm từ vựng</string>
-    <string name="menu_home">Trang chủ</string>
+    <string name="menu_home">Học tập</string>
     <string name="menu_search">Tìm kiếm</string>
+    <string name="menu_test">Kiểm tra</string>
     <string name="menu_utility">Tiện ích</string>
-    <string name="home_dev1">Màn hình Trang chủ (Dev 1)</string>
-    <string name="utility_dev3">Màn hình Tiện ích (Dev 3)</string>
+    <string name="home_dev1">Màn hình Học &amp; Flashcard</string>
+    <string name="utility_dev3">Tiện ích &amp; Kiểm thử UI</string>
+
+    <!-- Test & Quiz Strings -->
+    <string name="test_title">Bài kiểm tra tổng hợp</string>
+    <string name="test_setup_title">Cấu hình bài kiểm tra</string>
+    <string name="test_topic_select">Chọn chủ đề kiểm tra:</string>
+    <string name="test_level_select">Chọn trình độ CEFR (A1 - C2):</string>
+    <string name="test_question_count">Số lượng câu hỏi:</string>
+    <string name="btn_start_test">🚀 Bắt đầu làm bài test</string>
+    <string name="all_levels_option">Tất cả trình độ (A1 - C2)</string>
+    <string name="all_topics_option">Tất cả chủ đề (Gộp đa chủ đề)</string>
+    <string name="test_question_format">Câu %1$d / %2$d</string>
+    <string name="test_result_title">Kết quả kiểm tra tổng hợp 🎓</string>
+    <string name="test_score_format">Số câu trả lời đúng: %1$d / %2$d câu</string>
+    <string name="estimated_level_format">Trình độ ước tính: %1$s</string>
+    <string name="select_option_label">Chọn đáp án tiếng Anh đúng nhất:</string>
+    <string name="option_a_format">A. %1$s</string>
+    <string name="option_b_format">B. %1$s</string>
+    <string name="option_c_format">C. %1$s</string>
+    <string name="option_d_format">D. %1$s</string>
+    <string name="count_10_q">10 câu</string>
+    <string name="count_15_q">15 câu</string>
+    <string name="count_20_q">20 câu</string>
+    <string name="count_30_q">30 câu</string>
+    <string name="cefr_title">Thang đo trình độ tiếng Anh CEFR:</string>
+    <string name="cefr_desc">• A1 - A2: Sơ cấp (Elementary)\n• B1 - B2: Trung cấp (Intermediate)\n• C1 - C2: Cao cấp (Advanced / Fluent)\n💡 Bài kiểm tra trắc nghiệm 4 đáp án giúp đánh giá chính xác mức độ ghi nhớ từ vựng.</string>
+
+    <!-- Flashcard & Learning Strings -->
+    <string name="flashcard_title">Học Flashcard</string>
+    <string name="typing_quiz_title">Học gõ từ vựng</string>
+    <string name="start_learning">Flashcard</string>
+    <string name="btn_type_quiz">Gõ từ</string>
+    <string name="topic_title_format">Chủ đề: %1$s</string>
+    <string name="topic_progress_format">Tiến độ: %1$d/%2$d từ (%3$d%%)</string>
+    <string name="topic_list_title">Danh sách chủ đề học tập</string>
+    <string name="tap_to_flip_front">Chạm vào thẻ để lật xem nghĩa 👆</string>
+    <string name="tap_to_flip_back">Chạm vào thẻ để lật lại mặt trước 👆</string>
+    <string name="btn_prev">‹ Trước</string>
+    <string name="btn_next">Sau ›</string>
+    <string name="btn_learned">Đã thuộc</string>
+    <string name="btn_not_learned">Chưa thuộc</string>
+    <string name="card_progress_format">Câu %1$d / %2$d</string>
+    <string name="all_topics">Tất cả từ vựng</string>
+    <string name="filter_learned">Đã thuộc</string>
+    <string name="filter_not_learned">Chưa thuộc</string>
+    <string name="empty_flashcard">Chưa có từ vựng nào trong danh mục này!</string>
+
+    <!-- Typing Quiz Strings -->
+    <string name="type_answer_hint">Nhập từ tiếng Anh tương ứng…</string>
+    <string name="btn_check_answer">Kiểm tra</string>
+    <string name="btn_skip_question">Bỏ qua</string>
+    <string name="btn_next_question">Câu tiếp theo ›</string>
+    <string name="correct_feedback">🎉 Chính xác! Bạn gõ rất chuẩn!</string>
+    <string name="incorrect_feedback">❌ Chưa chính xác!</string>
+    <string name="correct_answer_label">Đáp án đúng: %1$s</string>
+    <string name="your_answer_label">Bạn đã nhập: %1$s</string>
+    <string name="quiz_result_title">Kết quả bài kiểm tra gõ từ 🎉</string>
+    <string name="quiz_advice">Lời khuyên: Hãy luyện gõ lại các từ chưa chính xác dưới đây để ghi nhớ mặt chữ tốt hơn! 💪</string>
+    <string name="quiz_score_format">Số câu gõ đúng: %1$d / %2$d từ</string>
+    <string name="example_hint_format">Gợi ý ví dụ: %1$s</string>
+    <string name="vocab_phonetic_format">Từ vựng: %1$s %2$s</string>
+
+    <!-- Result Dialog Strings -->
+    <string name="result_title">Kết quả buổi học Flashcard 🎉</string>
+    <string name="accuracy_percent_format">%1$d%%</string>
+    <string name="accuracy_format">Đạt %1$d%% độ chính xác</string>
+    <string name="score_format">Số từ đã thuộc: %1$d / %2$d từ</string>
+    <string name="advice_perfect">Xuất sắc! Bạn đã thuộc hoàn toàn các từ vựng trong chủ đề này! 🎉</string>
+    <string name="advice_needs_review">Lời khuyên: Bạn nên xem lại và luyện tập thêm %1$d từ chưa thuộc dưới đây để ghi nhớ lâu hơn 💪</string>
+    <string name="unlearned_words_label">Các từ cần ôn lại:</string>
+    <string name="restart_study">Học lại bài test</string>
+    <string name="finish_study">Hoàn tất</string>
+
+    <!-- Vocabulary CRUD Strings -->
+    <string name="add_vocabulary">Thêm từ mới</string>
+    <string name="edit_vocabulary">Sửa từ vựng</string>
+    <string name="delete_vocabulary">Xóa từ vựng</string>
+    <string name="delete_confirm_msg">Bạn có chắc muốn xóa từ "%1$s" không?</string>
+    <string name="word_already_exists_warning">Cảnh báo: Từ "%1$s" đã tồn tại trong kho dữ liệu!</string>
+    <string name="word_added_success">Đã thêm từ "%1$s" thành công!</string>
+    <string name="word_hint">Từ tiếng Anh (vd: Accomplish)</string>
+    <string name="phonetic_hint">Phiên âm (vd: /əˈkʌmplɪʃ/)</string>
+    <string name="meaning_hint">Nghĩa tiếng Việt (vd: Hoàn thành)</string>
+    <string name="example_hint">Ví dụ (vd: She accomplished her goals.)</string>
+    <string name="topic_hint">Chủ đề (vd: Công việc, Du lịch…)</string>
+    <string name="save">Lưu</string>
+    <string name="cancel">Hủy</string>
+    <string name="delete">Xóa</string>
+    <string name="fill_required_fields">Vui lòng nhập Từ và Nghĩa!</string>
+
+    <!-- Utility & Testing Strings -->
+    <string name="utility_title">Thống kê &amp; Tiện ích</string>
+    <string name="stat_summary">Tổng quan tiến độ học tập</string>
+    <string name="total_words">Tổng số từ vựng:</string>
+    <string name="learned_words">Đã thuộc:</string>
+    <string name="unlearned_words">Chưa thuộc:</string>
+    <string name="progress_percentage">Tiến độ thuộc bài: %1$d%%</string>
+    <string name="testing_controls">Quản lý dữ liệu học tập</string>
+    <string name="btn_reset_sample">Nạp lại dữ liệu từ vựng mẫu (JSON)</string>
+    <string name="btn_reset_study_time">Đặt lại bộ đếm thời gian học</string>
+    <string name="stat_study_time_format">⏱️ Thời gian học: %1$s</string>
+    <string name="stat_total_words_clean">📚 Tổng số từ vựng: %1$d</string>
+    <string name="stat_learned_words_clean">✅ Đã thuộc: %1$d</string>
+    <string name="stat_unlearned_words_clean">⏳ Chưa thuộc: %1$d</string>
+    <string name="stat_topics_count_clean">🏷️ Số chủ đề: %1$d chủ đề</string>
+    <string name="study_time_reset_msg">Đã đặt lại thời gian học về 0 phút.</string>
+    <string name="data_reset_success">Đã nạp lại dữ liệu mẫu thành công!</string>
+    <string name="data_cleared">Đã xóa toàn bộ dữ liệu trong cơ sở dữ liệu.</string>
+    <string name="speak">Phát âm</string>
+    <string name="meaning_label">Nghĩa tiếng Việt:</string>
+    <string name="vocab_list_section_title">Từ vựng mới cập nhật (Xem tất cả trong Tìm kiếm 🔍)</string>
+    <string name="stat_total_words">Tổng từ vựng: %1$d</string>
+    <string name="stat_learned_words">Đã thuộc: %1$d</string>
+    <string name="stat_unlearned_words">Chưa thuộc: %1$d</string>
+    <string name="stat_topics_count">Số chủ đề: %1$d</string>
+    <!-- Auth Strings -->
+    <string name="login_title">Đăng nhập</string>
+    <string name="register_title">Tạo tài khoản mới</string>    <string name="email_hint">Địa chỉ Email</string>
+    <string name="password_hint">Mật khẩu</string>
+    <string name="confirm_password_hint">Nhập lại mật khẩu</string>
+    <string name="full_name_hint">Họ và tên</string>
+    <string name="btn_login">Đăng nhập</string>
+    <string name="btn_register">Đăng ký</string>
+    <string name="link_to_register">Chưa có tài khoản? Đăng ký ngay ➔</string>
+    <string name="link_to_login">Đã có tài khoản? Đăng nhập ngay ➔</string>
+    <string name="auth_invalid_credentials">Email hoặc mật khẩu không chính xác!</string>
+    <string name="auth_user_exists">Email này đã được đăng ký tài khoản!</string>
+    <string name="auth_fill_all_fields">Vui lòng nhập đầy đủ tất cả thông tin!</string>
+    <string name="auth_password_short">Mật khẩu phải có ít nhất 6 ký tự!</string>
+    <string name="auth_password_mismatch">Mật khẩu xác nhận không trùng khớp!</string>
+    <string name="auth_register_success">Đăng ký tài khoản thành công! Hãy đăng nhập.</string>
+    <string name="btn_logout">Đăng xuất tài khoản</string>
+    <string name="user_profile_format">👤 %1$s (%2$s)</string>
 </resources>

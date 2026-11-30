@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Header Bar -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarFlashcard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            app:navigationIcon="@android:drawable/ic_menu_revert"
+            app:navigationIconTint="#0F172A"
+            app:title="@string/flashcard_title"
+            app:titleTextColor="#0F172A" />
+
+        <!-- Linear Progress Bar for Deck -->
+        <ProgressBar
+            android:id="@+id/progressDeck"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:max="100"
+            android:progressDrawable="@drawable/custom_progress_bar"
+            tools:progress="40" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Topic Banner -->
+                <TextView
+                    android:id="@+id/tvStudyTopicTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#2563EB"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="Chủ đề: Công việc" />
+
+                <!-- Card Progress -->
+                <TextView
+                    android:id="@+id/tvCardProgress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#64748B"
+                    android:textSize="14sp"
+                    tools:text="Thẻ 3 / 10" />
+
+                <!-- Main Flashcard Container -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardFlashcard"
+                    android:layout_width="match_parent"
+                    android:layout_height="320dp"
+                    android:layout_marginTop="16dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="6dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1dp">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <!-- FRONT OF FLASHCARD -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/layoutCardFront"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="#FFFFFF"
+                            android:padding="24dp"
+                            android:visibility="visible">
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/tvFrontTopic"
+                                style="@style/Widget.Material3.Chip.Assist"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:clickable="false"
+                                android:textColor="#2563EB"
+                                android:textSize="12sp"
+                                app:chipBackgroundColor="#EFF6FF"
+                                app:chipStrokeWidth="0dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                tools:text="Công việc" />
+
+                            <TextView
+                                android:id="@+id/tvFrontLearnedBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/ic_check_circle"
+                                android:backgroundTint="#16A34A"
+                                android:contentDescription="@string/btn_learned"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <ImageButton
+                                android:id="@+id/btnSpeakFront"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="@string/speak"
+                                android:src="@drawable/ic_speaker"
+                                app:layout_constraintBottom_toBottomOf="@+id/tvFrontWord"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="@+id/tvFrontWord"
+                                app:tint="#2563EB" />
+
+                            <TextView
+                                android:id="@+id/tvFrontWord"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="20dp"
+                                android:textColor="#0F172A"
+                                android:textSize="32sp"
+                                android:textStyle="bold"
+                                app:layout_constraintEnd_toStartOf="@+id/btnSpeakFront"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/tvFrontTopic"
+                                tools:text="Accomplish" />
+
+                            <TextView
+                                android:id="@+id/tvFrontPhonetic"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:textColor="#64748B"
+                                android:textSize="18sp"
+                                android:textStyle="italic"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/tvFrontWord"
+                                tools:text="/əˈkʌmplɪʃ/" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/tap_to_flip_front"
+                                android:textColor="#94A3B8"
+                                android:textSize="14sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- BACK OF FLASHCARD -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/layoutCardBack"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="#F0F9FF"
+                            android:padding="24dp"
+                            android:visibility="gone"
+                            tools:visibility="gone">
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/tvBackTopic"
+                                style="@style/Widget.Material3.Chip.Assist"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:clickable="false"
+                                android:textColor="#2563EB"
+                                android:textSize="12sp"
+                                app:chipBackgroundColor="#DBEAFE"
+                                app:chipStrokeWidth="0dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                tools:text="Công việc" />
+
+                            <ImageButton
+                                android:id="@+id/btnSpeakBack"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="@string/speak"
+                                android:src="@drawable/ic_speaker"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:tint="#2563EB" />
+
+                            <TextView
+                                android:id="@+id/tvBackMeaningTitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:text="@string/meaning_label"
+                                android:textColor="#0369A1"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/tvBackTopic" />
+
+                            <TextView
+                                android:id="@+id/tvBackMeaning"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:textColor="#0F172A"
+                                android:textSize="24sp"
+                                android:textStyle="bold"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/tvBackMeaningTitle"
+                                tools:text="Hoàn thành, đạt được" />
+
+                            <TextView
+                                android:id="@+id/tvBackExample"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:background="#E0F2FE"
+                                android:padding="10dp"
+                                android:textColor="#1E293B"
+                                android:textSize="14sp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/tvBackMeaning"
+                                tools:text="Ví dụ: She worked hard to accomplish her goals." />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/tap_to_flip_back"
+                                android:textColor="#64748B"
+                                android:textSize="14sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </FrameLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Navigation Controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPrevCard"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/btn_prev"
+                        android:textColor="#334155" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNextCard"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/btn_next"
+                        android:textColor="#334155" />
+
+                </LinearLayout>
+
+                <!-- Learned / Not Learned Action Buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNotLearnedAction"
+                        style="@style/Widget.Material3.Button.OutlinedButton.Icon"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/btn_not_learned"
+                        android:textColor="#DC2626"
+                        android:textSize="15sp"
+                        app:icon="@drawable/ic_cross_circle"
+                        app:iconTint="#DC2626"
+                        app:strokeColor="#FCA5A5" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLearnedAction"
+                        style="@style/Widget.Material3.Button.Icon"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#16A34A"
+                        android:text="@string/btn_learned"
+                        android:textSize="15sp"
+                        app:icon="@drawable/ic_check_circle"
+                        app:iconTint="#FFFFFF" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,5 +1,6 @@
 package com.example.vocabularylearningapp
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -14,6 +15,14 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        if (!AuthManager.isLoggedIn(this)) {
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
+            return
+        }
+
         enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -25,8 +34,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (savedInstanceState == null) {
-            replaceFragment(SearchFragment())
-            binding.bottomNavigation.selectedItemId = R.id.nav_search
+            replaceFragment(HomeFragment())
+            binding.bottomNavigation.selectedItemId = R.id.nav_home
         }
 
         binding.bottomNavigation.setOnItemSelectedListener { item ->
@@ -37,6 +46,10 @@ class MainActivity : AppCompatActivity() {
                 }
                 R.id.nav_search -> {
                     replaceFragment(SearchFragment())
+                    true
+                }
+                R.id.nav_test -> {
+                    replaceFragment(TestFragment())
                     true
                 }
                 R.id.nav_utility -> {

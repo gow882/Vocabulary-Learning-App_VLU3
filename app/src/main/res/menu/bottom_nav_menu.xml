@@ -12,6 +12,11 @@
         android:title="@string/menu_search" />
 
     <item
+        android:id="@+id/nav_test"
+        android:icon="@drawable/ic_check_circle"
+        android:title="@string/menu_test" />
+
+    <item
         android:id="@+id/nav_utility"
         android:icon="@drawable/ic_utility"
         android:title="@string/menu_utility" />
