@@ -16,9 +16,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        if (!AuthManager.isLoggedIn(this)) {
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
+        // Guard: redirect to Login if not signed in via Firebase
+        if (!AuthManager.isLoggedIn()) {
+            startActivity(Intent(this, LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            })
             finish()
             return
         }
@@ -40,22 +42,10 @@ class MainActivity : AppCompatActivity() {
 
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.nav_home -> {
-                    replaceFragment(HomeFragment())
-                    true
-                }
-                R.id.nav_search -> {
-                    replaceFragment(SearchFragment())
-                    true
-                }
-                R.id.nav_test -> {
-                    replaceFragment(TestFragment())
-                    true
-                }
-                R.id.nav_utility -> {
-                    replaceFragment(UtilityFragment())
-                    true
-                }
+                R.id.nav_home -> { replaceFragment(HomeFragment()); true }
+                R.id.nav_search -> { replaceFragment(SearchFragment()); true }
+                R.id.nav_test -> { replaceFragment(TestFragment()); true }
+                R.id.nav_utility -> { replaceFragment(UtilityFragment()); true }
                 else -> false
             }
         }

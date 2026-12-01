@@ -34,26 +34,33 @@ class LoginActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val success = AuthManager.loginUser(this, email, password)
-            if (success) {
-                val userName = AuthManager.getCurrentUserFullName(this)
-                Toast.makeText(this, "Xin chào $userName!", Toast.LENGTH_SHORT).show()
-                val intent = Intent(this, MainActivity::class.java)
-                startActivity(intent)
-                finish()
-            } else {
-                Toast.makeText(this, getString(R.string.auth_invalid_credentials), Toast.LENGTH_SHORT).show()
+            setLoading(true)
+
+            AuthManager.loginUser(email, password) { success, error ->
+                setLoading(false)
+                if (success) {
+                    val userName = AuthManager.getCurrentUserFullName()
+                    Toast.makeText(this, "Xin chào $userName!", Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(this, MainActivity::class.java))
+                    finish()
+                } else {
+                    val message = error ?: getString(R.string.auth_invalid_credentials)
+                    Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+                }
             }
         }
 
         binding.tvGoToRegister.setOnClickListener {
-            val intent = Intent(this, RegisterActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
 
         binding.tvForgotPassword.setOnClickListener {
             startActivity(Intent(this, ForgotPasswordActivity::class.java))
         }
 
+    }
+
+    private fun setLoading(loading: Boolean) {
+        binding.btnLogin.isEnabled = !loading
     }
 }

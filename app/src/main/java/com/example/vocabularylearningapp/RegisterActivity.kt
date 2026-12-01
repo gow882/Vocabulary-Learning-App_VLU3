@@ -41,17 +41,31 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val isRegistered = AuthManager.registerUser(this, email, password, fullName)
-            if (isRegistered) {
-                Toast.makeText(this, getString(R.string.auth_register_success), Toast.LENGTH_SHORT).show()
-                finish()
-            } else {
-                Toast.makeText(this, getString(R.string.auth_user_exists), Toast.LENGTH_SHORT).show()
+            setLoading(true)
+
+            AuthManager.registerUser(email, password, fullName) { success, error ->
+                setLoading(false)
+                if (success) {
+                    Toast.makeText(this, getString(R.string.auth_register_success), Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    val message = when {
+                        error?.contains("already in use", ignoreCase = true) == true ->
+                            getString(R.string.auth_user_exists)
+                        error != null -> error
+                        else -> getString(R.string.auth_user_exists)
+                    }
+                    Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+                }
             }
         }
 
         binding.tvGoToLogin.setOnClickListener {
             finish()
         }
+    }
+
+    private fun setLoading(loading: Boolean) {
+        binding.btnRegister.isEnabled = !loading
     }
 }
