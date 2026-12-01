@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.google.services)
     id("com.google.devtools.ksp")
     id("com.google.gms.google-services")
 }

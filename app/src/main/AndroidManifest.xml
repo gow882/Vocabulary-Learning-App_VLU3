@@ -46,5 +46,8 @@
             android:name=".RegisterActivity"
             android:exported="false"
             android:label="@string/register_title" />
+        <activity
+            android:name=".ForgotPasswordActivity"
+            android:exported="false" />
     </application>
 </manifest>
