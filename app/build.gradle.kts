@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
-    // Thêm dòng này:
+    alias(libs.plugins.google.services)
     id("com.google.devtools.ksp")
 }
 
@@ -43,6 +43,8 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
     implementation(libs.material)
     
     // Lifecycle & Fragment
