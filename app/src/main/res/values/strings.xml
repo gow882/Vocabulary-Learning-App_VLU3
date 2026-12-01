@@ -142,6 +142,6 @@
     <string name="auth_password_short">Mật khẩu phải có ít nhất 6 ký tự!</string>
     <string name="auth_password_mismatch">Mật khẩu xác nhận không trùng khớp!</string>
     <string name="auth_register_success">Đăng ký tài khoản thành công! Hãy đăng nhập.</string>
-    <string name="btn_logout">Đăng xuất tài khoản</string>
+    <string name="btn_logout">Đăng xuất</string>
     <string name="user_profile_format">👤 %1$s (%2$s)</string>
 </resources>
